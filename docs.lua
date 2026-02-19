@@ -1024,57 +1024,53 @@ end
 ---@field isTool boolean
 local ItemStackView = {}
 
----@enum EntityPose
-local EntityPose = {
-  "STANDING",
-  "FALL_FLYING",
-  "SLEEPING",
-  "SWIMMING",
-  "SPIN_ATTACK",
-  "CROUCHING",
-  "LONG_JUMPING",
-  "DYING",
-  "CROAKING",
-  "USING_TONGUE",
-  "SITTING",
-  "ROARING",
-  "SNIFFING",
-  "EMERGING",
-  "DIGGING",
-  "SLIDING",
-  "SHOOTING",
-  "INHALING",
-}
----@enum EquipmentSlot
-local EquipmentSlot = {
-  "MAINHAND",
-  "OFFHAND",
-  "FEET",
-  "LEGS",
-  "CHEST",
-  "HEAD",
-  "BODY",
-  "SADDLE",
-}
----@enum ItemRarity
-local ItemRarity = {
-  "COMMON",
-  "UNCOMMON",
-  "RARE",
-  "EPIC",
-}
----@enum ItemUseAction
-local ItemUseAction = {
-  "NONE",
-  "EAT",
-  "DRINK",
-  "BLOCK",
-  "BOW",
-  "TRIDENT",
-  "CROSSBOW",
-  "SPYGLASS",
-  "TOOT_HORN",
-  "BRUSH",
-  "BUNDLE",
-  "SPEAR",
-}
+---@alias EntityPose
+---| "STANDING"
+---| "FALL_FLYING"
+---| "SLEEPING"
+---| "SWIMMING"
+---| "SPIN_ATTACK"
+---| "CROUCHING"
+---| "LONG_JUMPING"
+---| "DYING"
+---| "CROAKING"
+---| "USING_TONGUE"
+---| "SITTING"
+---| "ROARING"
+---| "SNIFFING"
+---| "EMERGING"
+---| "DIGGING"
+---| "SLIDING"
+---| "SHOOTING"
+---| "INHALING"
+
+---@alias EquipmentSlot
+---| "MAINHAND"
+---| "OFFHAND"
+---| "FEET"
+---| "LEGS"
+---| "CHEST"
+---| "HEAD"
+---| "BODY"
+---| "SADDLE"
+
+---@alias ItemRarity
+---| "COMMON"
+---| "UNCOMMON"
+---| "RARE"
+---| "EPIC"
+
+---@alias ItemUseAction
+---| "NONE"
+---| "EAT"
+---| "DRINK"
+---| "BLOCK"
+---| "BOW"
+---| "TRIDENT"
+---| "CROSSBOW"
+---| "SPYGLASS"
+---| "TOOT_HORN"
+---| "BRUSH"
+---| "BUNDLE"
+---| "SPEAR"
+

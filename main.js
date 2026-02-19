@@ -23,7 +23,7 @@ const classRe = /@LuaTypeAPI\([^)\n]*wrappedClass[ \t]*=[ \t]*(\w+)\.class[^)\n]
 const fieldRe = /((((@\w+)|public|static)[ \t]+)*)((\w+)(<[^>]*?>)?)[ \t]+(\w+)\(([^)]*)\)/g;
 const unknownTypeRe = /<[^>]*?>$/;
 const splitArgNameTypeRe = /(\w+(<[^>]*?>)?)[ \t]+(\w+)/;
-const enumNameRe = /public[\t ]+class[\t ]+(\w+)[\t ]+extends[\t ]+EnumLike[\t ]+{/;
+const aliasNameRe = /public[\t ]+class[\t ]+(\w+)[\t ]+extends[\t ]+EnumLike[\t ]+{/;
 
 const luaDocs = [];
 luaDocs.push("---@diagnostic disable: missing-return\n");
@@ -169,27 +169,26 @@ function generateClass(myPath) {
    }
 }
 
-function generateEnums(myPath) {
+function generateAliases(myPath) {
    const str = fs.readFileSync(myPath, 'utf-8');
-   const enumReResult = enumNameRe.exec(str);
-   if (enumReResult === null) {
+   const aliasReResult = aliasNameRe.exec(str);
+   if (aliasReResult === null) {
       return;
    }
-   const enumName = enumReResult[1];
+   const aliasName = aliasReResult[1];
 
-   luaDocs.push(`---@enum ${enumName}\n`);
-   luaDocs.push(`local ${enumName} = {\n`);
+   luaDocs.push(`---@alias ${aliasName}\n`);
 
-   const regex = new RegExp(`new[ \\t]+${enumName}\\("([^"]+)"\\)`, "g");
+   const regex = new RegExp(`new[ \\t]+${aliasName}\\("([^"]+)"\\)`, "g");
    let match;
    while ((match = regex.exec(str)) != null) {
       if (match.index === regex.lastIndex) {
          regex.lastIndex++;
       }
       if (match[1] == null) continue;
-      luaDocs.push(`  "${match[1]}",\n`);
+      luaDocs.push(`---| "${match[1]}"\n`);
    }
-   luaDocs.push(`}\n`);
+   luaDocs.push(`\n`);
 }
 
 function loopThroughFiles(myPath, depth, ext, callback) {
@@ -216,7 +215,7 @@ function loopThroughFiles(myPath, depth, ext, callback) {
 }
 
 loopThroughFiles(FIGURA_LUA_PATH, 10, ".java", generateClass);
-loopThroughFiles(FIGURA_MINECRAFT_INTEROP_PATH, 10, ".java", generateEnums);
+loopThroughFiles(FIGURA_MINECRAFT_INTEROP_PATH, 10, ".java", generateAliases);
 // generateDocs('test.txt');
 
 // console.log(luaDocs.join(""));
