@@ -20,7 +20,7 @@ if (checkFilePath(FIGURA_CORE_PATH) || checkFilePath(FIGURA_CORE_PATH) || checkF
 }
 
 const classRe = /@LuaTypeAPI\([^)\n]*wrappedClass[ \t]*=[ \t]*(\w+)\.class[^)\n]*\)/;
-const fieldRe = /((((@\w+)|public|static)[ \t]+)*)((\w+)(<[^>]*?>)?)[ \t]+(\w+)\(([^)]*)\)/g;
+const fieldRe = /((((@\w+)|public|static)\s+)*)((\w+)(<[^>]*?>)?)[ \t]+(\w+)\(([^)]*)\)/g;
 const unknownTypeRe = /<[^>]*?>$/;
 const splitArgNameTypeRe = /(\w+(<[^>]*?>)?)[ \t]+(\w+)/;
 const aliasNameRe = /public[\t ]+class[\t ]+(\w+)[\t ]+extends[\t ]+EnumLike[\t ]+{/;
@@ -38,6 +38,7 @@ const luaTypesMap = {
    void: "nil",
    LuaValue: "any",
    Varargs: "...",
+   LuaState: "unknown",
 };
 
 function parseLuaType(str) {

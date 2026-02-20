@@ -1,7 +1,29 @@
 ---@diagnostic disable: missing-return
 ---@class EventListener
+---@operator add(unknown): ...
 local EventListener = {}
 
+---@overload fun(state: unknown, args: ...): ...
+function EventListener.invoke(state, args)
+end
+---@overload fun(state: unknown, args: ...): ...
+function EventListener.invokeCanceling(state, args)
+end
+---@overload fun(state: unknown, args: ...): ...
+function EventListener.invokeToList(state, args)
+end
+---@overload fun(state: unknown, args: ...): ...
+function EventListener.invokeChained(state, args)
+end
+---@overload fun(state: unknown, args: ...): ...
+function EventListener.queue(state, args)
+end
+---@overload fun(): ...
+function EventListener.poll()
+end
+---@overload fun(): nil
+function EventListener.handleAll()
+end
 ---@class AnimationInstance
 local AnimationInstance = {}
 
@@ -29,6 +51,7 @@ end
 function CallbackType.Optional(innerType)
 end
 ---@class CallbackView
+---@operator add(unknown): ...
 local CallbackView = {}
 
 ---@overload fun(self: StringView): nil
@@ -52,6 +75,9 @@ end
 ---@overload fun(self: ListView?): integer
 function ListView.length(self)
 end
+---@overload fun(self: ListView?): any
+function ListView.copy(self)
+end
 ---@class MapView
 local MapView = {}
 
@@ -64,6 +90,9 @@ end
 ---@overload fun(): integer
 function MapView.size()
 end
+---@overload fun(): any
+function MapView.copy()
+end
 ---@class StringView
 local StringView = {}
 
@@ -75,6 +104,9 @@ function StringView.isRevoked(self)
 end
 ---@overload fun(self: StringView): integer
 function StringView.length(self)
+end
+---@overload fun(self: StringView): any
+function StringView.copy(self)
 end
 ---@class Vector2d
 ---@operator add(any): Vector2d
@@ -777,8 +809,27 @@ end
 local FigmodelModelPart = {}
 
 ---@class FiguraModelPart
+---@operator add(FiguraModelPart): FiguraModelPart
+---@operator add(FiguraModelPart): any
 local FiguraModelPart = {}
 
+---@overload fun(self: FiguraModelPart): FiguraRenderType
+---@overload fun(self: FiguraModelPart, material: FiguraRenderType, priority: integer): nil
+---@overload fun(self: FiguraModelPart, material: FiguraRenderType): nil
+function FiguraModelPart.material(self, material, priority)
+end
+---@overload fun(self: FiguraModelPart): nil
+function FiguraModelPart.rebuild(self)
+end
+---@overload fun(self: FiguraModelPart, newChild: FiguraModelPart): nil
+function FiguraModelPart.addChild(self, newChild)
+end
+---@overload fun(self: FiguraModelPart, childToRemove: FiguraModelPart): nil
+function FiguraModelPart.removeChild(self, childToRemove)
+end
+---@overload fun(self: FiguraModelPart): table
+function FiguraModelPart.children(self)
+end
 ---@class Transformable
 local Transformable = {}
 
